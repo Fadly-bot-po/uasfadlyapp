@@ -1,0 +1,33 @@
+apiVersion: apps/v1
+kind: Deployment
+metadata:
+  name: uasfadlyapp # Nama Deployment Anda, harus sesuai dengan scaleTargetRef.name di HPA
+  labels:
+    app: uasfadlyapp # Label untuk Deployment
+spec:
+  replicas: 1 # Jumlah replika awal. HPA akan mengubah ini secara otomatis.
+  selector:
+    matchLabels:
+      app: uasfadlyapp # Selector untuk memilih Pod yang akan dikelola oleh Deployment ini
+  template:
+    metadata:
+      labels:
+        app: uasfadlyapp # Label untuk Pod yang dibuat oleh Deployment ini
+    spec:
+      containers:
+      - name: uasfadlyapp # Nama container Anda
+        image: fadly0990/uasfadly:1.0 # Image Docker yang akan digunakan
+        ports:
+        - containerPort: 5000 # Port yang dibuka oleh aplikasi Flask di dalam container
+        resources:
+          requests:
+            cpu: "100m"  # Permintaan CPU: 100 millicores (0.1 CPU core)
+          
+          limits:
+            cpu: "500m"  # Batas CPU: 500 millicores (0.5 CPU core)
+           
+        env: # Variabel lingkungan jika Anda ingin menyuntikkan ENCRYPTION_KEY atau SIGNING_KEY
+        - name: ENCRYPTION_KEY
+          value: "hDwbh-ll9Omxx_DwqMk5PTlDDGZsGwaUdXlcK8VJQ0Y=" # Ganti dengan kunci sungguhan atau gunakan Secret
+        - name: SIGNING_KEY
+          value: "hXm3FybsU8Plt6779xzgEgs7hmX8hZs9yEa6CznB3Vs=" # Ganti dengan kunci sungguhan atau gunakan Secret
